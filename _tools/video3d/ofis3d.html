@@ -1,0 +1,213 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans.ttf);font-weight:100 1000}
+@font-face{font-family:"Crimson Text";src:url(fonts/CrimsonText-SemiBold.ttf);font-weight:600}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#E9EDF2;font-family:"DM Sans","Inter",Arial,sans-serif}
+#c{position:absolute;inset:0}
+#lab{position:absolute;inset:0;pointer-events:none}
+.dep{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:flex-start;gap:5px;transition:none}
+.dep .h{background:#13263D;color:#fff;font:800 24px "DM Sans";letter-spacing:1.5px;padding:10px 20px;border-radius:22px;box-shadow:0 6px 18px rgba(10,20,35,.25);white-space:nowrap}
+.dep.on .h{background:var(--c)}
+.dep .a{background:rgba(255,255,255,.96);color:#13263D;font:700 19px "DM Sans";padding:6px 15px 6px 12px;border-radius:18px;box-shadow:0 4px 12px rgba(10,20,35,.15);white-space:nowrap;margin-left:12px}
+.dep .a::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:9px;vertical-align:1px}
+#top{position:absolute;left:0;top:0;padding:40px 80px 40px 56px;background:linear-gradient(100deg,rgba(233,237,242,.97) 55%,rgba(233,237,242,0))}
+#top .k{font:800 19px "DM Sans";letter-spacing:4px;color:#B8872F}
+#top h1{margin:8px 0 0;font:600 66px "Crimson Text",Georgia,serif;color:#13263D;line-height:1.05}
+#top p{margin:8px 0 0;font:500 26px "DM Sans";color:#4F5E70}
+#stats{z-index:5;position:absolute;right:36px;top:36px;width:470px;background:rgba(255,255,255,.92);border-radius:22px;padding:22px 24px;box-shadow:0 18px 50px rgba(10,20,35,.14)}
+#stats .t{font:800 18px "DM Sans";letter-spacing:3px;color:#B8872F;margin-bottom:10px}
+#stats .s{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid #E4E8EE}
+#stats .s:last-child{border:0}
+#stats .s:nth-child(-n+3) b{color:#B8872F}
+.pk{position:absolute;transform:translate(-50%,-130%);background:#fff;border:2px solid var(--c);color:#13263D;font:800 21px 'DM Sans';padding:6px 15px;border-radius:16px;white-space:nowrap;box-shadow:0 4px 12px rgba(10,20,35,.18)}
+#stats b{font:600 44px "Crimson Text",Georgia,serif;color:#13263D;white-space:nowrap}
+#stats span{font:600 22px "DM Sans";color:#5B6878;text-align:right}
+#cap{z-index:5;position:absolute;left:56px;bottom:44px;width:1280px;background:#13263D;color:#fff;border-radius:22px;padding:22px 30px 24px 34px;box-shadow:0 18px 50px rgba(10,20,35,.3);overflow:hidden}
+#cap::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--c,#C99A3F)}
+#cap .n{font:800 19px "DM Sans";letter-spacing:3px;color:#D6B46A}
+#cap .h{font:600 48px "Crimson Text",Georgia,serif;margin-top:4px}
+#cap .d{font:500 28px/1.4 "DM Sans";color:#D9E2EC;margin-top:6px}
+#fade{position:absolute;inset:0;background:#0B1625;opacity:0}
+</style></head><body>
+<canvas id="c" width="1920" height="1080" style="width:1920px;height:1080px"></canvas><div id="lab"></div>
+<div id="top"><div class="k">NEXA CONSULTING FZE LLC</div><h1 id="tt"></h1><p id="st"></p></div>
+<div id="stats"></div><div id="cap"><div class="n" id="cn"></div><div class="h" id="ch"></div><div class="d" id="cd"></div></div><div id="fade"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';import {BokehPass} from 'three/addons/postprocessing/BokehPass.js';import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const Q=new URLSearchParams(location.search),K4=Q.get('k')==='4k';
+const FILMS={
+emlak:{t:'NEXA AI – Dubai emlak ofisi',s:'Reklam formundan danışman görüşmesine: yapay zekâ çalışanlarımız',
+ stats:[['1.251.185','sistemdeki toplam kayıt'],['1.197.650','son 12 ay işlem kaydı'],['1.004.929','NEXA kira kaydı'],['192.768','NEXA satış kaydı'],['44.646','NEXA emlakçı kaydı'],['7.263','ilan arşivi'],['1.579','off-plan proje'],['322','yapay zekâ ajanı'],['1.570','otomasyon adımı']],
+ rooms:[
+ {id:'yon',ad:'YÖNETİM',r:[1,1,8,7],c:'#C99A3F',a:['İsmail Özer · Genel Müdür','NEXA AI ASİSTAN','Günlük Rapor 10:23']},
+ {id:'rek',ad:'REKLAM & SOSYAL MEDYA',r:[11,1,10,7],c:'#C64A7E',a:['Meta Reklam Yöneticisi','Para Bekçisi','Günlük İçerik','Yorum Cevaplayıcı']},
+ {id:'tal',ad:'TALEP MERKEZİ',r:[23,1,8,7],c:'#E07A3E',a:['Form Talep Ajanı','Şüpheli Talep Filtresi','Kota Bekçisi']},
+ {id:'ver',ad:'VERİ ODASI · NEXA VERİ TABANI',r:[33,1,9,7],c:'#3D7EC4',a:['NEXA Satış Güncelleyici','NEXA Kira Analisti','Piyasa Bekçisi']},
+ {id:'ana',ad:'ANALİZ MOTORU',r:[1,13,10,8],c:'#8A5BC0',a:['Bölge Emsal Analisti','Getiri Hesaplayıcı','Kiralık Daire Avcısı','Off-plan Analisti']},
+ {id:'rap',ad:'RAPOR STÜDYOSU',r:[13,13,9,8],c:'#B33A4C',a:['PDF Rapor Üretici','11 Dil Çevirmen','Kalite Ön Kontrol']},
+ {id:'mus',ad:'MÜŞTERİ İLETİŞİMİ',r:[24,13,9,8],c:'#2E9B87',a:['Rapor E-postası','Gezi Daveti','Takip Asistanı']},
+ {id:'eml',ad:'EMLAKÇI MASASI',r:[35,13,7,8],c:'#3F6FE0',a:['Emlakçı Dedektörü','Ortaklık Paketi 500 AED']}],
+ steps:[['rek','1 · Reklam','Instagram ve Facebook reklamları yatırımcıları ve kiracıları 11 dilde forma getirir; bütçeyi Para Bekçisi saatlik izler.'],
+  ['tal','2 · Talep','Form 5 dakika içinde sisteme düşer: şüpheli talepler elenir, kişi başı rapor sınırı kontrol edilir, size bildirim gelir.'],
+  ['ver','3 · Veri','NEXA veri tabanı her sabah güncellenir: son 12 ayda 1.004.929 kira kaydı ve 192.768 satış kaydı.'],
+  ['ana','4 · Analiz','Bütçe, bölge ve oda sayısına göre emsal satışlar, gerçek kira getirisi ve en uygun daireler hesaplanır.'],
+  ['rap','5 · Rapor','Kişiye özel PDF rapor müşterinin dilinde hazırlanır; Ön Kontrol her raporu okur: ✅ gönder · ⚠️ bak · ⛔ gönderme.'],
+  ['mus','6 · Müşteri','Rapor e-postayla gider; ertesi gün "Bu hafta daireleri görelim mi?" daveti otomatik gönderilir.'],
+  ['eml','7 · Emlakçılar','Başvuran emlakçıysa NEXA emlakçı kaydından tanınır; ona NEXA ortaklık programı sunulur.'],
+  ['yon','8 · Yönetim','NEXA AI ASİSTAN tüm akışı izler, hatayı onarır; son karar ve müşteri görüşmesi İsmail Özer\'de.']]},
+web:{t:'NEXA – Web sitesi ofisi',s:'Almanya ve İsviçre\'de işletmeyi bulmaktan siteyi yayına almaya',
+ stats:[['24.865','sistemdeki toplam işletme'],['24.865','son 12 ayda toplanan'],['6.091','Almanya işletmesi'],['18.774','İsviçre işletmesi'],['6.318','WhatsApp hattı'],['48','premium site · 144 tasarım'],['106','KI asistan demosu'],['104','yapay zekâ ajanı']],
+ rooms:[
+ {id:'yon',ad:'YÖNETİM',r:[1,1,8,7],c:'#C99A3F',a:['İsmail Özer · Genel Müdür','NEXA AI ASİSTAN','Hazırlık Kontrolü']},
+ {id:'tar',ad:'VERİ & TARAMA',r:[11,1,10,7],c:'#3D7EC4',a:['Harita Tarayıcı','Site Denetçisi','İletişim Avcısı']},
+ {id:'ice',ad:'İÇERİK',r:[23,1,8,7],c:'#6A7FA8',a:['Menü & Fiyat Toplayıcı','Yorum Derleyici']},
+ {id:'med',ad:'MEDYA STÜDYOSU',r:[33,1,9,7],c:'#B05FA8',a:['Stüdyo Fotoğrafçısı','Video Üretici']},
+ {id:'tas',ad:'TASARIM STÜDYOSU',r:[1,13,10,8],c:'#8A5BC0',a:['Premium Tasarımcı','İkinci Tasarımcı','Üçüncü Tasarımcı','30 Dil Çevirmen']},
+ {id:'kal',ad:'KALİTE',r:[13,13,9,8],c:'#2E9B87',a:['Sahip Kontrolü (9 madde)','Görünürlük Denetçisi']},
+ {id:'gon',ad:'GÖNDERİM',r:[24,13,9,8],c:'#E07A3E',a:['E-posta Göndericisi','WhatsApp API','Takip Ajanı','KI Asistan Kampanyası']},
+ {id:'sat',ad:'SATIŞ & YAYIN',r:[35,13,7,8],c:'#3F6FE0',a:['Stripe Ödemeleri','Alan Adı & Yayın']}],
+ steps:[['tar','1 · Tarama','Google Haritalar\'dan şehir şehir, sektör sektör işletmeler bulunur; sitesi olmayanlar ve zayıf olanlar seçilir.'],
+  ['ice','2 · İçerik','İşletmenin gerçek menüsü, fiyatları, yorumları, saatleri ve kendi fotoğrafları toplanır. Uydurma bilgi yok.'],
+  ['med','3 · Medya','Fotoğraflar yapay zekâ ile stüdyo kalitesine çıkarılır; güçlü adaylara tanıtım videosu üretilir.'],
+  ['tas','4 · Tasarım','Her işletmeye 3 tamamen farklı premium tasarım, sektöre özel etkileşim ve 30 dil.'],
+  ['kal','5 · Kalite','9 maddelik sahip kontrolü: "Bu işletmenin sahibi olsam bu siteyi alır mıydım?" Hayırsa gönderilmez.'],
+  ['gon','6 · Gönderim','Kişiye özel e-posta ve resmî WhatsApp hattı; cevap vermeyene 5 gün sonra tek takip. Sitesi olanlara KI telefon asistanı demosu.'],
+  ['sat','7 · Satış','Müşteri tasarımını seçer, kartla öder; alan adı alınır, site yayına girer, şifreler teslim edilir.'],
+  ['yon','8 · Yönetim','NEXA AI ASİSTAN her sabah tüm görevleri denetler, aksayanı yeniden başlatır ve raporlar.']]}};
+
+const LNG=new URLSearchParams(location.search).get('l')||'tr';
+const DBL={tr:'VERİ TABANI',en:'DATABASE',de:'DATENBANK'}[LNG];
+const XL={
+en:{emlak:{t:'NEXA AI – Dubai real estate office',s:'From ad form to advisor call: our AI workforce',
+ stats:[['1,251,185','records in our system'],['1,197,650','transactions, last 12 months'],['1,004,929','NEXA rental records'],['192,768','NEXA sales records'],['44,646','NEXA broker records'],['7,263','listing archive'],['1,579','off-plan projects'],['322','AI agents'],['1,570','automation steps']],
+ rooms:{yon:['MANAGEMENT',['Ismail Ozer · General Manager','NEXA AI ASSISTANT','Daily Report 10:23']],rek:['ADS & SOCIAL MEDIA',['Meta Ads Manager','Budget Guard','Daily Content','Comment Responder']],tal:['REQUEST CENTER',['Form Request Agent','Request Validator','Fair-Use Guard']],ver:['DATA ROOM · NEXA DATABASE',['NEXA Sales Updater','NEXA Rent Analyst','Market Watch']],ana:['ANALYSIS ENGINE',['Area Comparables Analyst','Yield Calculator','Rental Finder','Off-plan Analyst']],rap:['REPORT STUDIO',['PDF Report Builder','11-Language Translator','Quality Pre-check']],mus:['CLIENT DESK',['Report E-mail','Viewing Invitation','Follow-up Assistant']],eml:['BROKER DESK',['Broker Detector','Partner Plan 500 AED']]},
+ steps:{rek:['1 · Ads','Instagram and Facebook ads bring investors and tenants to our form in 11 languages; the Budget Guard checks spend every hour.'],
+  tal:['2 · Request','Your form reaches us within 5 minutes: every request is validated and the team is notified instantly.'],
+  ver:['3 · Data','The NEXA database is updated every morning: 1,004,929 rental records and 192,768 sales records in the last 12 months.'],
+  ana:['4 · Analysis','Comparable sales, real rental yield and the best-matching apartments are calculated for your budget, area and size.'],
+  rap:['5 · Report','Your personal PDF report is prepared in your language; the Pre-check reviews every report before it is sent.'],
+  mus:['6 · You','The report arrives by e-mail; the next day you are invited to view the apartments with us.'],
+  eml:['7 · Brokers','Brokers are recognised from the NEXA broker records and offered the NEXA partner programme.'],
+  yon:['8 · Management','NEXA AI ASSISTANT oversees the whole flow; final decisions and your advisor call are with Ismail Ozer.']},
+ flows:['Form request','Validated request','NEXA data','Comparables + yield','PDF report ✅','⚠️ Quality alert','Broker application','Client reply','Partner request','Budget decision']}},
+de:{web:{t:'NEXA – Unser Website-Studio',s:'Von der Recherche bis zur fertigen Website: so arbeiten unsere KI-Mitarbeiter',
+ stats:[['24.865','Betriebe in DE & CH analysiert'],['6.091','Betriebe in Deutschland'],['18.774','Betriebe in der Schweiz'],['48','Premium-Websites'],['144','Designs (3 pro Betrieb)'],['30','Sprachen pro Website'],['106','KI-Telefonassistent-Demos'],['104','KI-Mitarbeiter']],
+ rooms:{yon:['LEITUNG',['Ismail Ozer · Geschäftsführer','NEXA KI-ASSISTENT','Tageskontrolle']],tar:['RECHERCHE',['Google-Maps-Recherche','Website-Prüfung','Kontaktdaten']],ice:['INHALTE',['Speisekarte & Preise','Bewertungen']],med:['MEDIENSTUDIO',['Studiofotograf','Videoproduktion']],tas:['DESIGNSTUDIO',['Premium-Designer','Zweites Design','Drittes Design','30-Sprachen-Übersetzer']],kal:['QUALITÄT',['Inhaber-Check (9 Punkte)','Sichtbarkeitsprüfung']],gon:['VERSAND',['Persönliche E-Mail','Offizielles WhatsApp','Nachfassen','KI-Telefonassistent']],sat:['BESTELLUNG & LIVEGANG',['Sichere Kartenzahlung','Domain & Livegang']]},
+ steps:{tar:['1 · Recherche','Wir finden lokale Betriebe Stadt für Stadt und Branche für Branche – besonders jene ohne oder mit veralteter Website.'],
+  ice:['2 · Inhalte','Echte Speisekarte, Preise, Bewertungen, Öffnungszeiten und Ihre eigenen Fotos. Nichts wird erfunden.'],
+  med:['3 · Medien','Ihre Fotos werden mit KI auf Studioqualität gebracht; für ausgewählte Betriebe entsteht ein Imagevideo.'],
+  tas:['4 · Design','Drei komplett unterschiedliche Premium-Designs, branchentypische Funktionen und 30 Sprachen.'],
+  kal:['5 · Qualität','9-Punkte-Inhaber-Check: „Würde ich diese Website als Inhaber kaufen?“ Wenn nicht, wird sie nicht verschickt.'],
+  gon:['6 · Versand','Sie erhalten Ihre Website persönlich per E-Mail oder WhatsApp – ohne Verpflichtung.'],
+  sat:['7 · Bestellung','Sie wählen Ihr Design und zahlen sicher per Karte; wir registrieren die Domain, schalten live und übergeben alle Zugangsdaten.'],
+  yon:['8 · Leitung','Der NEXA KI-Assistent prüft jeden Morgen alle Abläufe; die Verantwortung liegt bei Geschäftsführer Ismail Ozer.']},
+ flows:['Ausgewählter Betrieb','Echte Fotos','Speisekarte · Bewertungen','Studiofotos & Video','3 Designs','Korrektur','„Würde ich kaufen“','Kundeninteresse','Zahlung erhalten','Tagesauftrag']}}};
+const F=FILMS[new URLSearchParams(location.search).get('f')||'emlak'];
+const XF=(XL[LNG]||{})[new URLSearchParams(location.search).get('f')||'emlak'];
+if(XF){F.t=XF.t;F.s=XF.s;F.stats=XF.stats;F.rooms.forEach(r=>{const x=XF.rooms[r.id];if(x){r.ad=x[0];r.a=x[1];}});F.steps.forEach(st=>{const x=XF.steps[st[0]];if(x){st[1]=x[0];st[2]=x[1];}});}
+document.getElementById('tt').textContent=F.t;document.getElementById('st').textContent=F.s;
+document.getElementById('stats').innerHTML='<div class="t">'+DBL+'</div>'+F.stats.map(([v,l])=>`<div class="s"><b>${v}</b><span>${l}</span></div>`).join('');
+const GW=43,GH=22,CY=10.5;
+const ren=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});
+if(K4)ren.setPixelRatio(2);ren.setSize(1920,1080,false);ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.05;ren.outputColorSpace=THREE.SRGBColorSpace;
+const sc=new THREE.Scene();sc.background=new THREE.Color('#E9EDF2');
+const cam=new THREE.PerspectiveCamera(28,1920/1080,1,500);
+let comp=null,bokeh=null;if(K4){comp=new EffectComposer(ren);comp.setPixelRatio(2);comp.setSize(1920,1080);comp.addPass(new RenderPass(sc,cam));const ao=new GTAOPass(sc,cam,1920,1080);ao.blendIntensity=.85;comp.addPass(ao);bokeh=new BokehPass(sc,cam,{focus:40,aperture:.0016,maxblur:.0045});comp.addPass(bokeh);comp.addPass(new OutputPass());}
+sc.add(new THREE.HemisphereLight('#ffffff','#C9B08A',1.6));
+const sun=new THREE.DirectionalLight('#FFF4E2',2.6);sun.position.set(-18,40,-14);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-35,right:35,top:30,bottom:-30,near:1,far:120});sun.shadow.bias=-0.0006;sun.shadow.radius=4;sc.add(sun);sun.target.position.set(GW/2,0,GH/2);sc.add(sun.target);
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:o.r??.7,metalness:o.m??0,transparent:!!o.o,opacity:o.o??1,emissive:o.e??0x000000,emissiveIntensity:o.ei??1});
+function bx(w,h,d,mat,x,y,z,cast=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;sc.add(m);return m;}
+// floor texture
+const tc=document.createElement('canvas');tc.width=1024;tc.height=1024;const g=tc.getContext('2d');g.fillStyle='#D9A86C';g.fillRect(0,0,1024,1024);
+for(let i=0;i<64;i++){const y=i*16;g.fillStyle=`hsl(${30+Math.random()*6},${48+Math.random()*10}%,${60+Math.random()*8}%)`;let x=-Math.random()*200;while(x<1024){const w=120+Math.random()*160;g.fillRect(x,y,w-2,14);x+=w}}
+const tex=new THREE.CanvasTexture(tc);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(5,3);tex.colorSpace=THREE.SRGBColorSpace;
+const base=bx(GW+2,0.8,GH+2,M('#F4F5F7'),GW/2,-0.4,GH/2,false);
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(GW,GH),new THREE.MeshStandardMaterial({map:tex,roughness:.55}));fl.rotation.x=-Math.PI/2;fl.position.set(GW/2,0.01,GH/2);fl.receiveShadow=true;sc.add(fl);
+// outer walls (back two) with windows
+const wallM=M('#FAFAFB',{r:.9});
+bx(GW+2,3.2,.3,wallM,GW/2,1.6,-1);bx(.3,3.2,GH+2,wallM,-1,1.6,GH/2);
+for(let x=2;x<GW;x+=4){bx(2.6,1.8,.08,M('#BFD4E6',{r:.1,m:.2,o:.6}),x,1.9,-.84,false);bx(2.8,.08,.12,M('#2B3442'),x,2.82,-.82,false);bx(2.8,.08,.12,M('#2B3442'),x,1,-.82,false);}
+for(let z=2;z<GH;z+=4){bx(.08,1.8,2.6,M('#BFD4E6',{r:.1,m:.2,o:.6}),-.84,1.9,z,false);}
+// corridor runner
+const run=new THREE.Mesh(new THREE.PlaneGeometry(GW-2,2.4),M('#E7D3B2',{r:.9}));run.rotation.x=-Math.PI/2;run.position.set(GW/2,0.02,CY);run.receiveShadow=true;sc.add(run);
+// people
+const skin=['#E9C3A0','#C8996F','#F1D2B6','#A9785A','#E0B48E'],hair=['#2B2118','#5A3A22','#141414','#7A4B2A','#3B2A1E'];
+function personMesh(shirt,i){const p=new THREE.Group();const sm=M(shirt,{r:.6}),pm=M('#2A3242'),km=M(skin[i%5],{r:.6});
+ const body=new THREE.Mesh(new THREE.CapsuleGeometry(.24,.5,6,12),sm);body.position.y=1.12;body.castShadow=true;p.add(body);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),km);head.position.y=1.62;head.castShadow=true;p.add(head);
+ const hr=new THREE.Mesh(new THREE.SphereGeometry(.21,16,12,0,Math.PI*2,0,Math.PI*.55),M(hair[i%5]));hr.position.y=1.64;p.add(hr);
+ const legs=[];for(const s of[-1,1]){const lg=new THREE.Group();const l=new THREE.Mesh(new THREE.CapsuleGeometry(.08,.5,4,8),pm);l.position.y=-.33;l.castShadow=true;lg.add(l);lg.position.set(s*.11,.78,0);p.add(lg);legs.push(lg);}
+ const arms=[];for(const s of[-1,1]){const ag=new THREE.Group();const a=new THREE.Mesh(new THREE.CapsuleGeometry(.065,.42,4,8),sm);a.position.y=-.25;a.castShadow=true;ag.add(a);ag.position.set(s*.3,1.38,0);p.add(ag);arms.push(ag);}
+ p.userData={legs,arms,body,head};sc.add(p);return p;}
+// rooms
+const deps=[];const lab=document.getElementById('lab');
+const glassM=M('#E8F1F8',{r:.05,m:.1,o:.28}),frameM=M('#5B6675',{r:.35,m:.5});
+F.rooms.forEach((o,ri)=>{const[x,z,w,d]=o.r;const cx=x+w/2,cz=z+d/2;
+ const tint=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshStandardMaterial({color:o.c,transparent:true,opacity:.12,roughness:.9}));tint.rotation.x=-Math.PI/2;tint.position.set(cx,0.03,cz);tint.receiveShadow=true;sc.add(tint);
+ const H=1.9;const door=z<CY?'s':'n';
+ const wall=(x1,z1,x2,z2,skip)=>{const L=Math.hypot(x2-x1,z2-z1),horiz=z1===z2;
+  const seg=(a,b)=>{const len=b-a;if(len<=0)return;const mx=horiz?(x1+a+len/2):x1,mz=horiz?z1:(z1+a+len/2);
+   bx(horiz?len:.05,H,horiz?.05:len,glassM,mx,H/2,mz,false);bx(horiz?len:.06,.05,horiz?.06:len,frameM,mx,H,mz);bx(horiz?len:.09,.05,horiz?.09:len,frameM,mx,.03,mz,false);
+   for(let k=0;k<=Math.round(len/1.6);k++){const f=a+len*k/Math.max(1,Math.round(len/1.6));bx(.04,H,.04,frameM,horiz?x1+f:x1,H/2,horiz?z1:z1+f);}};
+  if(skip){seg(0,L/2-.8);seg(L/2+.8,L);}else seg(0,L);};
+ wall(x,z,x+w,z,door==='n');wall(x,z+d,x+w,z+d,door==='s');wall(x,z,x,z+d,false);wall(x+w,z,x+w,z+d,false);
+ // desks
+ const seats=[];const n=o.a.length;const cols=Math.min(n,Math.max(1,Math.floor((w-1)/2.6)));
+ for(let i=0;i<n;i++){const c=i%cols,r=Math.floor(i/cols);const dx=x+1.4+c*((w-2)/Math.max(1,cols-1||1))*(cols>1?1:0)+(cols===1?(w-2.8)/2:0),dz=z+1.4+r*2.6;
+  bx(1.8,.07,.9,M('#FBFBFC',{r:.4}),dx+.9,.82,dz,true);for(const[lx,lz]of[[.1,.1],[1.7,.1],[.1,.8],[1.7,.8]])bx(.05,.8,.05,frameM,dx+lx,.4,dz-.45+lz,false);
+  const scr=M('#111820',{e:new THREE.Color(o.c),ei:.55});bx(.7,.42,.04,M('#1B222C'),dx+.9,1.12,dz-.32);const s=bx(.62,.34,.01,scr,dx+.9,1.12,dz-.295,false);
+  bx(.08,.22,.06,frameM,dx+.9,.95,dz-.33,false);
+  const ch=bx(.5,.08,.5,M('#26303D'),dx+.9,.5,dz+.75);bx(.5,.6,.08,M('#26303D'),dx+.9,.82,dz+1.0);
+  const pp=personMesh(o.c,ri*3+i);pp.position.set(dx+.9,-.28,dz+.75);pp.rotation.y=Math.PI;pp.userData.legs.forEach(l=>l.rotation.x=-Math.PI/2.2);seats.push({p:pp,s,ph:Math.random()*6});}
+ // plant
+ const pot=bx(.35,.4,.35,M('#E9E4DA'),x+w-.5,.2,z+d-.5);const pl=new THREE.Mesh(new THREE.IcosahedronGeometry(.45,1),M('#4E8F55',{r:.8}));pl.position.set(x+w-.5,.75,z+d-.5);pl.castShadow=true;sc.add(pl);
+ const el=document.createElement('div');el.className='dep';el.style.setProperty('--c',o.c);el.innerHTML=`<div class="h">${o.ad}</div>`+o.a.map(a=>`<div class="a">${a}</div>`).join('');lab.appendChild(el);
+ deps.push({o,tint,seats,el,anchor:new THREE.Vector3(x+.6,H+.15,z+.4)});});
+// lounge decor
+const sofa=bx(3,.5,1,M('#3A4555'),GW-4,.25,CY);
+// walkers along corridor + into rooms
+const FLOWS={emlak:[['rek','tal','Form başvurusu'],['tal','ana','Onaylı talep'],['ver','ana','NEXA verisi'],['ana','rap','Emsal + getiri'],['rap','mus','PDF rapor ✅'],['rap','yon','⚠️ Kontrol uyarısı'],['tal','eml','Emlakçı başvurusu'],['mus','yon','Müşteri cevabı'],['eml','yon','Ortaklık talebi'],['yon','rek','Bütçe kararı']],
+ web:[['tar','ice','Aday işletme'],['ice','med','Gerçek fotoğraflar'],['ice','tas','Menü · yorum · saat'],['med','tas','Stüdyo foto/video'],['tas','kal','3 tasarım'],['kal','tas','Düzeltme'],['kal','gon','"Alırdım" onayı'],['gon','sat','Müşteri ilgisi'],['sat','yon','Ödeme bildirimi'],['yon','tar','Günlük görev']]};
+const FL=FLOWS[new URLSearchParams(location.search).get('f')||'emlak'];
+if(XF&&XF.flows)FL.forEach((f,i)=>f[2]=XF.flows[i]);
+const walkers=[],ribs=[];FL.forEach(([a,b,txt],i)=>{const col=F.rooms.find(r=>r.id===a).c;const p=personMesh(col,i+20);const fold=bx(.34,.44,.06,M('#FFFFFF'),0,0,0);p.add(fold);fold.position.set(.32,1.05,.12);
+ const ch=document.createElement('div');ch.className='pk';ch.style.setProperty('--c',col);ch.textContent=txt;lab.appendChild(ch);walkers.push({p,i,ch,a,b,col});});
+const rc=id=>{const o=F.rooms.find(r=>r.id===id);return new THREE.Vector3(o.r[0]+o.r[2]/2,0,o.r[1]+o.r[3]/2)};
+function walkPath(a,b){const A=rc(a),B=rc(b);const az=A.z<CY?A.z+F.rooms.find(r=>r.id===a).r[3]/2:A.z-F.rooms.find(r=>r.id===a).r[3]/2;const bz=B.z<CY?B.z+F.rooms.find(r=>r.id===b).r[3]/2:B.z-F.rooms.find(r=>r.id===b).r[3]/2;
+ return[new THREE.Vector3(A.x,0,(A.z+az)/2),new THREE.Vector3(A.x,0,CY+(A.z<CY?-.5:.5)),new THREE.Vector3(B.x,0,CY+(B.z<CY?-.5:.5)),new THREE.Vector3(B.x,0,(B.z+bz)/2)];}
+function at(P,u){let L=0,d=[];for(let i=1;i<P.length;i++){d.push(P[i].distanceTo(P[i-1]));L+=d[i-1]}let s=u*L;for(let i=1;i<P.length;i++){if(s<=d[i-1]||i===P.length-1){const f=d[i-1]?Math.min(1,s/d[i-1]):0;const p=P[i-1].clone().lerp(P[i],f);return{p,dir:P[i].clone().sub(P[i-1])}}s-=d[i-1]}}
+const routes=FL.map(([a,b],lane)=>{const A=rc(a),B=rc(b),V=(x,z)=>new THREE.Vector3(x,0,z);const zl=CY-1.65+lane*.37,ox=(lane%5-2)*.28;return[V(A.x+ox,A.z+(A.z<CY?1.4:-1.4)),V(A.x+ox,zl),V(B.x+ox,zl),V(B.x+ox,B.z+(B.z<CY?1.4:-1.4))];});
+routes.forEach((P,i)=>{const col=walkers[i].col;for(let k=1;k<P.length;k++){const A=P[k-1],B=P[k],L=A.distanceTo(B);if(L<.01)continue;const rb=new THREE.Mesh(new THREE.BoxGeometry(.11,.02,L),new THREE.MeshStandardMaterial({color:col,transparent:true,opacity:.75,emissive:new THREE.Color(col),emissiveIntensity:.35}));rb.position.set((A.x+B.x)/2,.045,(A.z+B.z)/2);rb.rotation.y=Math.atan2(B.x-A.x,B.z-A.z);rb.userData.f=i;sc.add(rb);ribs.push(rb);}
+ const E=P[P.length-1],Q=P[P.length-2];const g=new THREE.Group();const ar=new THREE.Mesh(new THREE.ConeGeometry(.22,.45,12),new THREE.MeshStandardMaterial({color:col,emissive:new THREE.Color(col),emissiveIntensity:.4}));ar.rotation.x=Math.PI/2;ar.position.y=.12;g.add(ar);g.position.set(E.x,0,E.z);g.rotation.y=Math.atan2(E.x-Q.x,E.z-Q.z);sc.add(g);});
+// camera rig
+const steps=F.steps,T0=5,SD=6.2,DUR=T0+steps.length*SD+6;window.DUR=DUR;
+const wide={p:new THREE.Vector3(GW/2-21,40,GH/2+38),t:new THREE.Vector3(GW/2+3.2,0,GH/2+2.5)};
+function camFor(id){const c=rc(id);return{p:new THREE.Vector3(c.x-13,23,c.z+22),t:new THREE.Vector3(c.x+3.5,0,c.z+1.5)}}
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const v=new THREE.Vector3();
+window.render=t=>{
+ let si=Math.floor((t-T0)/SD);if(t<T0)si=-1;if(si>=steps.length)si=-2;
+ let cp,ct;
+ if(si===-1){const k=ease(Math.min(1,t/T0));cp=wide.p.clone().add(new THREE.Vector3(-6*(1-k),8*(1-k),6*(1-k)));ct=wide.t.clone();}
+ else if(si===-2){const k=ease(Math.min(1,(t-T0-steps.length*SD)/2.5));const a=camFor(steps[steps.length-1][0]);cp=a.p.clone().lerp(wide.p,k);ct=a.t.clone().lerp(wide.t,k);}
+ else{const cur=camFor(steps[si][0]);const prev=si===0?wide:camFor(steps[si-1][0]);const k=ease(Math.min(1,(t-T0-si*SD)/1.6));cp=prev.p.clone().lerp(cur.p,k);ct=prev.t.clone().lerp(cur.t,k);
+  cp.x+=Math.sin(t*.25)*.6;}
+ cam.position.copy(cp);cam.lookAt(ct);cam.updateMatrixWorld();
+ const act=si>=0?steps[si][0]:null;
+ deps.forEach(d=>{const on=!act||d.o.id===act;d.tint.material.opacity=d.o.id===act?.34:.12;
+  d.seats.forEach((s,k)=>{s.p.userData.head.rotation.y=Math.sin(t*1.3+s.ph)*.25;s.p.userData.arms.forEach((a,j)=>a.rotation.x=-1.1+Math.sin(t*(6+j)+s.ph)*.12);s.s.material.emissiveIntensity=.45+.35*Math.abs(Math.sin(t*1.7+s.ph));});
+  v.copy(d.anchor).project(cam);const x=(v.x*.5+.5)*1920,y=(-v.y*.5+.5)*1080;const vis=v.z<1&&x>-200&&x<2120&&y>-100&&y<1180;
+  d.el.style.display=vis?'flex':'none';d.el.style.left=x+'px';d.el.style.top=y+'px';d.el.classList.toggle('on',d.o.id===act);
+  d.el.style.opacity=act&&!on?.35:1;[...d.el.querySelectorAll('.a')].forEach(e=>e.style.display=(!act||d.o.id===act)?'block':'none');});
+ ribs.forEach(r=>{const f=FL[r.userData.f];r.material.opacity=(!act||f[0]===act||f[1]===act)?.85:.12;});
+ walkers.forEach((w,i)=>{const R=routes[i];const L=R.reduce((s,p,k,A)=>k?s+p.distanceTo(A[k-1]):0,0),per=L/1.6+1.2;const u0=((t+i*1.7)%per)/per;const u=Math.min(1,u0*per/(per-1.2));const q=at(R,u);w.p.position.set(q.p.x,0,q.p.z);
+  const dir=q.dir;const rel=!act||w.a===act||w.b===act;v.set(q.p.x,2.2,q.p.z).project(cam);const cx=(v.x*.5+.5)*1920,cy=(-v.y*.5+.5)*1080;w.ch.style.left=cx+'px';w.ch.style.top=cy+'px';w.ch.style.display=(v.z<1&&cx>-100&&cx<2020&&cy>0&&cy<1180)?'block':'none';w.ch.style.opacity=rel?1:.3;w.p.rotation.y=Math.atan2(dir.x,dir.z);const s=Math.sin(t*8+i);w.p.userData.legs[0].rotation.x=s*.6;w.p.userData.legs[1].rotation.x=-s*.6;w.p.userData.arms[0].rotation.x=-s*.5;w.p.userData.arms[1].rotation.x=s*.2-.6;w.p.position.y=Math.abs(Math.cos(t*8+i))*.04;});
+ const cap=document.getElementById('cap');if(si>=0){const[id,h,d]=steps[si];const o=F.rooms.find(r=>r.id===id);cap.style.setProperty('--c',o.c);document.getElementById('cn').textContent=o.ad;document.getElementById('ch').textContent=h;document.getElementById('cd').textContent=d;const k=Math.min(1,(t-T0-si*SD)/.6);cap.style.opacity=k;cap.style.transform=`translateY(${(1-k)*16}px)`;}
+ else{cap.style.opacity=0;}
+ const f=Math.max(0,1-t/0.8,(t-(DUR-1))/1);document.getElementById('fade').style.opacity=Math.min(1,f);
+ if(comp){bokeh.uniforms.focus.value=cam.position.distanceTo(ct);comp.render();}else ren.render(sc,cam);return true;};
+window.ready=true;
+</script></body></html>

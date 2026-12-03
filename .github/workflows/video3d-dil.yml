@@ -1,0 +1,50 @@
+name: NEXA 3D video dil (EN emlak, DE web)
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  parca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [{f: emlak, l: en}, {f: web, l: de}]
+        part: [0,1,2,3,4,5,6,7,8,9]
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: _tools/video3d}
+      - name: Kur
+        working-directory: _tools/video3d
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          npm i --silent three@0.170.0
+          pip install -q playwright && python3 -m playwright install --with-deps chromium >/dev/null
+      - name: Render
+        working-directory: _tools/video3d
+        env: {L: "${{ matrix.v.l }}"}
+        run: |
+          (python3 -m http.server 8811 >/dev/null 2>&1 &) ; sleep 2
+          python3 render.py ${{ matrix.v.f }} ${{ matrix.part }} 10
+      - uses: actions/upload-artifact@v4
+        with: {name: "p-${{ matrix.v.f }}-${{ matrix.v.l }}-${{ matrix.part }}", path: "_tools/video3d/${{ matrix.v.f }}_${{ matrix.v.l }}_*.mp4", retention-days: 3}
+  birlestir:
+    needs: parca
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: _tools/video3d}
+      - uses: actions/download-artifact@v4
+        with: {path: parts, merge-multiple: true}
+      - name: Birlestir + muzik + 1080p
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          for v in emlak_en web_de; do
+            ls parts/${v}_*.mp4 | sort | sed "s|^|file '$PWD/|;s|$|'|" > l_$v.txt
+            ffmpeg -y -loglevel error -f concat -safe 0 -i l_$v.txt -c copy v_$v.mp4
+            ffmpeg -y -loglevel error -i v_$v.mp4 -i _tools/video3d/muzik.m4a -filter_complex "[1:a]atrim=0:60.6,asetpts=N/SR/TB,afade=t=in:d=1.5,afade=t=out:st=57.6:d=3,aecho=0.8:0.6:60:0.2,lowpass=f=9000,loudnorm=I=-16:TP=-1.5[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -movflags +faststart -shortest NEXA_${v}_4K.mp4
+            ffmpeg -y -loglevel error -i NEXA_${v}_4K.mp4 -vf scale=1920:1080:flags=lanczos -c:v libx264 -crf 22 -preset slow -pix_fmt yuv420p -c:a copy -movflags +faststart NEXA_${v}_1080p.mp4
+            ffmpeg -y -loglevel error -ss 12 -i NEXA_${v}_1080p.mp4 -frames:v 1 -q:v 3 NEXA_${v}_poster.jpg
+          done
+          ls -la NEXA_*
+      - uses: actions/upload-artifact@v4
+        with: {name: NEXA-dil, path: "NEXA_*", retention-days: 7}
