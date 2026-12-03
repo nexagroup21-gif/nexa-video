@@ -75,7 +75,7 @@ emlak:{k:'NEXA AI · DUBAİ EMLAK ANALİZİ',t:'NEXA CONSULTING DUBAI',s:'Reklam
   ['tah','10 · Tahsilat','Stripe kart ödemeleri ve havaleler otomatik eşleşir; ortak ücreti yalnız işlem kapanınca: satışta komisyonun 1/3\'ü, kirada 750 AED.'],
   ['muh','11 · Muhasebe','Faturalar kesilir, reklam ve sunucu giderleri izlenir; her ay kâr raporu hazırlanır.'],
   ['yon','12 · Yönetim','NEXA AI ASİSTAN tüm akışı izler, hatayı onarır; ortaklarla ilişki ve son karar İsmail Özer\'de.']]},
-web:{t:'NEXA – Web sitesi ofisi',s:'Almanya ve İsviçre\'de işletmeyi bulmaktan siteyi yayına almaya',
+web:{gw:53,t:'NEXA – Web sitesi ofisi',s:'Almanya ve İsviçre\'de işletmeyi bulmaktan siteyi yayına almaya',
  stats:[['24.865','sistemdeki toplam işletme'],['24.865','son 12 ayda toplanan'],['6.091','Almanya işletmesi'],['18.774','İsviçre işletmesi'],['6.318','WhatsApp hattı'],['48','premium site · 144 tasarım'],['106','KI asistan demosu'],['104','yapay zekâ ajanı']],
  rooms:[
  {id:'yon',ad:'YÖNETİM',r:[1,1,8,7],c:'#C99A3F',a:['İsmail Özer · Genel Müdür','NEXA AI ASİSTAN','Hazırlık Kontrolü']},
@@ -85,7 +85,8 @@ web:{t:'NEXA – Web sitesi ofisi',s:'Almanya ve İsviçre\'de işletmeyi bulmak
  {id:'tas',ad:'TASARIM STÜDYOSU',r:[1,13,10,8],c:'#8A5BC0',a:['Premium Tasarımcı','İkinci Tasarımcı','Üçüncü Tasarımcı','30 Dil Çevirmen']},
  {id:'kal',ad:'KALİTE',r:[13,13,9,8],c:'#2E9B87',a:['Sahip Kontrolü (9 madde)','Görünürlük Denetçisi']},
  {id:'gon',ad:'GÖNDERİM',r:[24,13,9,8],c:'#E07A3E',a:['E-posta Göndericisi','WhatsApp API','Takip Ajanı','KI Asistan Kampanyası']},
- {id:'sat',ad:'SATIŞ & YAYIN',r:[35,13,7,8],c:'#3F6FE0',a:['Stripe Ödemeleri','Alan Adı & Yayın']}],
+ {id:'sat',ad:'SATIŞ & YAYIN',r:[35,13,7,8],c:'#3F6FE0',a:['Stripe Ödemeleri','Alan Adı & Yayın']},
+ {id:'ki',ad:'KI HİZMETLERİ',r:[44,1,9,7],c:'#0E9AA7',a:['KI Telefon Asistanı · 7/24','KI Görünürlük Monitörü']}],
  steps:[['tar','1 · Tarama','Google Haritalar\'dan şehir şehir, sektör sektör işletmeler bulunur; sitesi olmayanlar ve zayıf olanlar seçilir.'],
   ['ice','2 · İçerik','İşletmenin gerçek menüsü, fiyatları, yorumları, saatleri ve kendi fotoğrafları toplanır. Uydurma bilgi yok.'],
   ['med','3 · Medya','Fotoğraflar yapay zekâ ile stüdyo kalitesine çıkarılır; güçlü adaylara tanıtım videosu üretilir.'],
@@ -93,7 +94,8 @@ web:{t:'NEXA – Web sitesi ofisi',s:'Almanya ve İsviçre\'de işletmeyi bulmak
   ['kal','5 · Kalite','9 maddelik sahip kontrolü: "Bu işletmenin sahibi olsam bu siteyi alır mıydım?" Hayırsa gönderilmez.'],
   ['gon','6 · Gönderim','Kişiye özel e-posta ve resmî WhatsApp hattı; cevap vermeyene 5 gün sonra tek takip. Sitesi olanlara KI telefon asistanı demosu.'],
   ['sat','7 · Satış','Müşteri tasarımını seçer, kartla öder; alan adı alınır, site yayına girer, şifreler teslim edilir.'],
-  ['yon','8 · Yönetim','NEXA AI ASİSTAN her sabah tüm görevleri denetler, aksayanı yeniden başlatır ve raporlar.']]}};
+  ['ki','8 · KI hizmetleri','Site yayına girince iki ek hizmet: 7/24 telefonu açan KI asistanı ve işletmenin ChatGPT, Gemini gibi yapay zekâlarda önerilip önerilmediğini her ay ölçen KI görünürlük monitörü.'],
+  ['yon','9 · Yönetim','NEXA AI ASİSTAN her sabah tüm görevleri denetler, aksayanı yeniden başlatır ve raporlar.']]}};
 
 const LNG=new URLSearchParams(location.search).get('l')||'tr';
 const DBL={tr:'VERİ TABANI',en:'DATABASE',de:'DATENBANK'}[LNG];
@@ -130,7 +132,7 @@ en:{emlak:{k:'NEXA AI · DUBAI PROPERTY ANALYSIS',t:'NEXA CONSULTING DUBAI',s:'F
   yon:['12 · Leitung','Der NEXA KI-ASSISTENT überwacht den gesamten Ablauf; die Entscheidungen und Ihr Beratungsgespräch liegen bei Ismail Ozer.']},
  flows:['Formularanfrage','Vorregistriert','Geprüfte Anfrage','NEXA Daten','Vergleich + Rendite','PDF-Bericht ✅','⚠️ Qualitätswarnung','Maklerbewerbung','Kunde → Partner','Vertragsprüfung','Abschlussgebühr','Rechnung','Monatlicher Gewinnbericht','Budgetentscheidung']},web:{t:'NEXA – Unser Website-Studio',s:'Von der Recherche bis zur fertigen Website: so arbeiten unsere KI-Mitarbeiter',
  stats:[['24.865','Betriebe in DE & CH analysiert'],['6.091','Betriebe in Deutschland'],['18.774','Betriebe in der Schweiz'],['48','Premium-Websites'],['144','Designs (3 pro Betrieb)'],['30','Sprachen pro Website'],['106','KI-Telefonassistent-Demos'],['104','KI-Mitarbeiter']],
- rooms:{yon:['LEITUNG',['Ismail Ozer · Geschäftsführer','NEXA KI-ASSISTENT','Tageskontrolle']],tar:['RECHERCHE',['Google-Maps-Recherche','Website-Prüfung','Kontaktdaten']],ice:['INHALTE',['Speisekarte & Preise','Bewertungen']],med:['MEDIENSTUDIO',['Studiofotograf','Videoproduktion']],tas:['DESIGNSTUDIO',['Premium-Designer','Zweites Design','Drittes Design','30-Sprachen-Übersetzer']],kal:['QUALITÄT',['Inhaber-Check (9 Punkte)','Sichtbarkeitsprüfung']],gon:['VERSAND',['Persönliche E-Mail','Offizielles WhatsApp','Nachfassen','KI-Telefonassistent']],sat:['BESTELLUNG & LIVEGANG',['Sichere Kartenzahlung','Domain & Livegang']]},
+ rooms:{yon:['LEITUNG',['Ismail Ozer · Geschäftsführer','NEXA KI-ASSISTENT','Tageskontrolle']],tar:['RECHERCHE',['Google-Maps-Recherche','Website-Prüfung','Kontaktdaten']],ice:['INHALTE',['Speisekarte & Preise','Bewertungen']],med:['MEDIENSTUDIO',['Studiofotograf','Videoproduktion']],tas:['DESIGNSTUDIO',['Premium-Designer','Zweites Design','Drittes Design','30-Sprachen-Übersetzer']],kal:['QUALITÄT',['Inhaber-Check (9 Punkte)','Sichtbarkeitsprüfung']],gon:['VERSAND',['Persönliche E-Mail','Offizielles WhatsApp','Nachfassen','KI-Telefonassistent']],sat:['BESTELLUNG & LIVEGANG',['Sichere Kartenzahlung','Domain & Livegang']],ki:['KI-SERVICES',['KI-Telefonassistent · 24/7','KI-Sichtbarkeits-Monitor']]},
  steps:{tar:['1 · Recherche','Wir finden lokale Betriebe Stadt für Stadt und Branche für Branche – besonders jene ohne oder mit veralteter Website.'],
   ice:['2 · Inhalte','Echte Speisekarte, Preise, Bewertungen, Öffnungszeiten und Ihre eigenen Fotos. Nichts wird erfunden.'],
   med:['3 · Medien','Ihre Fotos werden mit KI auf Studioqualität gebracht; für ausgewählte Betriebe entsteht ein Imagevideo.'],
@@ -138,8 +140,9 @@ en:{emlak:{k:'NEXA AI · DUBAI PROPERTY ANALYSIS',t:'NEXA CONSULTING DUBAI',s:'F
   kal:['5 · Qualität','9-Punkte-Inhaber-Check: „Würde ich diese Website als Inhaber kaufen?“ Wenn nicht, wird sie nicht verschickt.'],
   gon:['6 · Versand','Sie erhalten Ihre Website persönlich per E-Mail oder WhatsApp – ohne Verpflichtung.'],
   sat:['7 · Bestellung','Sie wählen Ihr Design und zahlen sicher per Karte; wir registrieren die Domain, schalten live und übergeben alle Zugangsdaten.'],
-  yon:['8 · Leitung','Der NEXA KI-Assistent prüft jeden Morgen alle Abläufe; die Verantwortung liegt bei Geschäftsführer Ismail Ozer.']},
- flows:['Ausgewählter Betrieb','Echte Fotos','Speisekarte · Bewertungen','Studiofotos & Video','3 Designs','Korrektur','„Würde ich kaufen“','Kundeninteresse','Zahlung erhalten','Tagesauftrag']}}};
+  ki:['8 · KI-Services','Zu Ihrer Website auf Wunsch zwei Zusatzleistungen: ein KI-Telefonassistent, der rund um die Uhr Anrufe annimmt, und der KI-Sichtbarkeits-Monitor, der jeden Monat prüft, ob ChatGPT, Gemini & Co. Ihren Betrieb empfehlen.'],
+  yon:['9 · Leitung','Der NEXA KI-Assistent prüft jeden Morgen alle Abläufe; die Verantwortung liegt bei Geschäftsführer Ismail Ozer.']},
+ flows:['Ausgewählter Betrieb','Echte Fotos','Speisekarte · Bewertungen','Studiofotos & Video','3 Designs','Korrektur','„Würde ich kaufen“','Kundeninteresse','Zahlung erhalten','Tagesauftrag','Zusatzleistung']}}};
 const F=FILMS[new URLSearchParams(location.search).get('f')||'emlak'];
 const XF=(XL[LNG]||{})[new URLSearchParams(location.search).get('f')||'emlak'];
 if(XF){F.t=XF.t;if(XF.k)F.k=XF.k;F.s=XF.s;F.stats=XF.stats;F.rooms.forEach(r=>{const x=XF.rooms[r.id];if(x){r.ad=x[0];r.a=x[1];}});F.steps.forEach(st=>{const x=XF.steps[st[0]];if(x){st[1]=x[0];st[2]=x[1];}});}
@@ -208,7 +211,7 @@ F.rooms.forEach((o,ri)=>{const[x,z,w,d]=o.r;const cx=x+w/2,cz=z+d/2;
 const sofa=bx(3,.5,1,M('#3A4555'),GW-4,.25,CY);
 // walkers along corridor + into rooms
 const FLOWS={emlak:[['rek','onk','Form başvurusu'],['onk','tal','Ön kayıt'],['tal','ana','Onaylı talep'],['ver','ana','NEXA verisi'],['ana','rap','Emsal + getiri'],['rap','mus','PDF rapor ✅'],['rap','yon','⚠️ Kontrol uyarısı'],['tal','eml','Emlakçı başvurusu'],['mus','eml','Müşteri → ortak'],['eml','huk','Sözleşme kontrolü'],['eml','tah','Kapanış ücreti'],['tah','muh','Fatura'],['muh','yon','Aylık kâr raporu'],['yon','rek','Bütçe kararı']],
- web:[['tar','ice','Aday işletme'],['ice','med','Gerçek fotoğraflar'],['ice','tas','Menü · yorum · saat'],['med','tas','Stüdyo foto/video'],['tas','kal','3 tasarım'],['kal','tas','Düzeltme'],['kal','gon','"Alırdım" onayı'],['gon','sat','Müşteri ilgisi'],['sat','yon','Ödeme bildirimi'],['yon','tar','Günlük görev']]};
+ web:[['tar','ice','Aday işletme'],['ice','med','Gerçek fotoğraflar'],['ice','tas','Menü · yorum · saat'],['med','tas','Stüdyo foto/video'],['tas','kal','3 tasarım'],['kal','tas','Düzeltme'],['kal','gon','"Alırdım" onayı'],['gon','sat','Müşteri ilgisi'],['sat','yon','Ödeme bildirimi'],['yon','tar','Günlük görev'],['sat','ki','Ek hizmet']]};
 const FL=FLOWS[new URLSearchParams(location.search).get('f')||'emlak'];
 if(XF&&XF.flows)FL.forEach((f,i)=>f[2]=XF.flows[i]);
 const walkers=[],ribs=[];FL.forEach(([a,b,txt],i)=>{const col=F.rooms.find(r=>r.id===a).c;const p=personMesh(col,i+20);const fold=bx(.34,.44,.06,M('#FFFFFF'),0,0,0);p.add(fold);fold.position.set(.32,1.05,.12);
