@@ -8,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        l: [tr, en]
+        l: [tr, en, de]
         part: [0,1,2,3,4,5,6,7,8,9]
     steps:
       - uses: actions/checkout@v4
@@ -38,7 +38,7 @@ jobs:
       - name: Birlestir + muzik + 1080p
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          for l in tr en; do
+          for l in tr en de; do
             ls parts/emlak_${l}_*.mp4 | sort | sed "s|^|file '$PWD/|;s|$|'|" > l_$l.txt
             ffmpeg -y -loglevel error -f concat -safe 0 -i l_$l.txt -c copy v_$l.mp4
             D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 v_$l.mp4); F=$(python3 -c "print(round($D-3,2))")
