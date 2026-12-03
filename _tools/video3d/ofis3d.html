@@ -40,23 +40,32 @@ const Q=new URLSearchParams(location.search),K4=Q.get('k')==='4k';
 const FILMS={
 emlak:{t:'NEXA AI – Dubai emlak ofisi',s:'Reklam formundan danışman görüşmesine: yapay zekâ çalışanlarımız',
  stats:[['1.251.185','sistemdeki toplam kayıt'],['1.197.650','son 12 ay işlem kaydı'],['1.004.929','NEXA kira kaydı'],['192.768','NEXA satış kaydı'],['44.646','NEXA emlakçı kaydı'],['7.263','ilan arşivi'],['1.579','off-plan proje'],['322','yapay zekâ ajanı'],['1.570','otomasyon adımı']],
+ gw:63,
  rooms:[
  {id:'yon',ad:'YÖNETİM',r:[1,1,8,7],c:'#C99A3F',a:['İsmail Özer · Genel Müdür','NEXA AI ASİSTAN','Günlük Rapor 10:23']},
  {id:'rek',ad:'REKLAM & SOSYAL MEDYA',r:[11,1,10,7],c:'#C64A7E',a:['Meta Reklam Yöneticisi','Para Bekçisi','Günlük İçerik','Yorum Cevaplayıcı']},
- {id:'tal',ad:'TALEP MERKEZİ',r:[23,1,8,7],c:'#E07A3E',a:['Form Talep Ajanı','Şüpheli Talep Filtresi','Kota Bekçisi']},
- {id:'ver',ad:'VERİ ODASI · NEXA VERİ TABANI',r:[33,1,9,7],c:'#3D7EC4',a:['NEXA Satış Güncelleyici','NEXA Kira Analisti','Piyasa Bekçisi']},
+ {id:'onk',ad:'ÖN KAYIT',r:[23,1,8,7],c:'#D4A017',a:['Ön Kayıt Ajanı','Mükerrer Kayıt Kontrolü','Dil & Ülke Tanıyıcı']},
+ {id:'tal',ad:'TALEP MERKEZİ',r:[33,1,8,7],c:'#E07A3E',a:['Form Talep Ajanı','Şüpheli Talep Filtresi','Kota Bekçisi']},
+ {id:'ver',ad:'VERİ ODASI · NEXA VERİ TABANI',r:[43,1,9,7],c:'#3D7EC4',a:['NEXA Satış Güncelleyici','NEXA Kira Analisti','Piyasa Bekçisi']},
+ {id:'huk',ad:'HUKUKİ DANIŞMA',r:[54,1,8,7],c:'#5C6B7A',a:['Sözleşme Kontrolü','KVKK / PDPL Onay Bekçisi','RERA Kural Denetçisi']},
  {id:'ana',ad:'ANALİZ MOTORU',r:[1,13,10,8],c:'#8A5BC0',a:['Bölge Emsal Analisti','Getiri Hesaplayıcı','Kiralık Daire Avcısı','Off-plan Analisti']},
  {id:'rap',ad:'RAPOR STÜDYOSU',r:[13,13,9,8],c:'#B33A4C',a:['PDF Rapor Üretici','11 Dil Çevirmen','Kalite Ön Kontrol']},
  {id:'mus',ad:'MÜŞTERİ İLETİŞİMİ',r:[24,13,9,8],c:'#2E9B87',a:['Rapor E-postası','Gezi Daveti','Takip Asistanı']},
- {id:'eml',ad:'EMLAKÇI MASASI',r:[35,13,7,8],c:'#3F6FE0',a:['Emlakçı Dedektörü','Ortaklık Paketi 500 AED']}],
+ {id:'eml',ad:'EMLAKÇI MASASI',r:[35,13,7,8],c:'#3F6FE0',a:['Emlakçı Dedektörü','NEXA Ortaklık Programı']},
+ {id:'tah',ad:'TAHSİLAT',r:[44,13,8,8],c:'#1F8A4C',a:['Stripe Ödeme Takibi','Ortak Ücreti Tahsilatı','Havale Eşleştirici']},
+ {id:'muh',ad:'MUHASEBE',r:[54,13,8,8],c:'#7A5C2E',a:['Fatura Ajanı','Gider Takibi (Meta · sunucu)','Aylık Kâr Raporu']}],
  steps:[['rek','1 · Reklam','Instagram ve Facebook reklamları yatırımcıları ve kiracıları 11 dilde forma getirir; bütçeyi Para Bekçisi saatlik izler.'],
-  ['tal','2 · Talep','Form 5 dakika içinde sisteme düşer: şüpheli talepler elenir, kişi başı rapor sınırı kontrol edilir, size bildirim gelir.'],
-  ['ver','3 · Veri','NEXA veri tabanı her sabah güncellenir: son 12 ayda 1.004.929 kira kaydı ve 192.768 satış kaydı.'],
-  ['ana','4 · Analiz','Bütçe, bölge ve oda sayısına göre emsal satışlar, gerçek kira getirisi ve en uygun daireler hesaplanır.'],
-  ['rap','5 · Rapor','Kişiye özel PDF rapor müşterinin dilinde hazırlanır; Ön Kontrol her raporu okur: ✅ gönder · ⚠️ bak · ⛔ gönderme.'],
-  ['mus','6 · Müşteri','Rapor e-postayla gider; ertesi gün "Bu hafta daireleri görelim mi?" daveti otomatik gönderilir.'],
-  ['eml','7 · Emlakçılar','Başvuran emlakçıysa NEXA emlakçı kaydından tanınır; ona NEXA ortaklık programı sunulur.'],
-  ['yon','8 · Yönetim','NEXA AI ASİSTAN tüm akışı izler, hatayı onarır; son karar ve müşteri görüşmesi İsmail Özer\'de.']]},
+  ['onk','2 · Ön kayıt','Form gelir gelmez kişi ön kayda alınır: mükerrer kayıt kontrol edilir, dil ve ülke tanınır, müşteri numarası verilir.'],
+  ['tal','3 · Talep','Talep 5 dakika içinde işlenir: şüpheli talepler elenir, kişi başı rapor sınırı kontrol edilir, size bildirim gelir.'],
+  ['ver','4 · Veri','NEXA veri tabanı her sabah güncellenir: son 12 ayda 1.004.929 kira kaydı ve 192.768 satış kaydı.'],
+  ['ana','5 · Analiz','Bütçe, bölge ve oda sayısına göre emsal satışlar, gerçek kira getirisi ve en uygun daireler hesaplanır.'],
+  ['rap','6 · Rapor','Kişiye özel PDF rapor müşterinin dilinde hazırlanır; Ön Kontrol her raporu okur: ✅ gönder · ⚠️ bak · ⛔ gönderme.'],
+  ['mus','7 · Müşteri','Rapor e-postayla gider; ertesi gün "Bu hafta daireleri görelim mi?" daveti otomatik gönderilir.'],
+  ['eml','8 · Emlakçılar','Lisanslı emlak ortaklarına müşteri formu ve NEXA raporuyla birlikte yönlendirme yapılır; her işlem NEXA numarası alır.'],
+  ['huk','9 · Hukuki danışma','Ortaklık sözleşmesi, KVKK / PDPL onayları ve RERA kuralları her adımda kontrol edilir.'],
+  ['tah','10 · Tahsilat','Stripe kart ödemeleri ve havaleler otomatik eşleşir; ortak ücreti (komisyonun 1/3\'ü) ve planlar takip edilir.'],
+  ['muh','11 · Muhasebe','Faturalar kesilir, reklam ve sunucu giderleri izlenir; her ay kâr raporu hazırlanır.'],
+  ['yon','12 · Yönetim','NEXA AI ASİSTAN tüm akışı izler, hatayı onarır; son karar ve müşteri görüşmesi İsmail Özer\'de.']]},
 web:{t:'NEXA – Web sitesi ofisi',s:'Almanya ve İsviçre\'de işletmeyi bulmaktan siteyi yayına almaya',
  stats:[['24.865','sistemdeki toplam işletme'],['24.865','son 12 ayda toplanan'],['6.091','Almanya işletmesi'],['18.774','İsviçre işletmesi'],['6.318','WhatsApp hattı'],['48','premium site · 144 tasarım'],['106','KI asistan demosu'],['104','yapay zekâ ajanı']],
  rooms:[
@@ -82,17 +91,20 @@ const DBL={tr:'VERİ TABANI',en:'DATABASE',de:'DATENBANK'}[LNG];
 const XL={
 en:{emlak:{t:'NEXA AI – Dubai real estate office',s:'From ad form to advisor call: our AI workforce',
  stats:[['1,251,185','records in our system'],['1,197,650','transactions, last 12 months'],['1,004,929','NEXA rental records'],['192,768','NEXA sales records'],['44,646','NEXA broker records'],['7,263','listing archive'],['1,579','off-plan projects'],['322','AI agents'],['1,570','automation steps']],
- rooms:{yon:['MANAGEMENT',['Ismail Ozer · General Manager','NEXA AI ASSISTANT','Daily Report 10:23']],rek:['ADS & SOCIAL MEDIA',['Meta Ads Manager','Budget Guard','Daily Content','Comment Responder']],tal:['REQUEST CENTER',['Form Request Agent','Request Validator','Fair-Use Guard']],ver:['DATA ROOM · NEXA DATABASE',['NEXA Sales Updater','NEXA Rent Analyst','Market Watch']],ana:['ANALYSIS ENGINE',['Area Comparables Analyst','Yield Calculator','Rental Finder','Off-plan Analyst']],rap:['REPORT STUDIO',['PDF Report Builder','11-Language Translator','Quality Pre-check']],mus:['CLIENT DESK',['Report E-mail','Viewing Invitation','Follow-up Assistant']],eml:['BROKER DESK',['Broker Detector','Partner Plan 500 AED']]},
+ rooms:{yon:['MANAGEMENT',['Ismail Ozer · General Manager','NEXA AI ASSISTANT','Daily Report 10:23']],rek:['ADS & SOCIAL MEDIA',['Meta Ads Manager','Budget Guard','Daily Content','Comment Responder']],onk:['PRE-REGISTRATION',['Pre-registration Agent','Duplicate Check','Language & Country Detector']],tal:['REQUEST CENTER',['Form Request Agent','Request Validator','Fair-Use Guard']],ver:['DATA ROOM · NEXA DATABASE',['NEXA Sales Updater','NEXA Rent Analyst','Market Watch']],huk:['LEGAL ADVISORY',['Contract Check','Data-Protection Consent Guard','RERA Rules Auditor']],ana:['ANALYSIS ENGINE',['Area Comparables Analyst','Yield Calculator','Rental Finder','Off-plan Analyst']],rap:['REPORT STUDIO',['PDF Report Builder','11-Language Translator','Quality Pre-check']],mus:['CLIENT DESK',['Report E-mail','Viewing Invitation','Follow-up Assistant']],eml:['BROKER DESK',['Broker Detector','NEXA Partner Programme']],tah:['COLLECTIONS',['Stripe Payment Tracker','Partner Fee Collection','Bank Transfer Matcher']],muh:['ACCOUNTING',['Invoice Agent','Cost Tracker (Meta · servers)','Monthly Profit Report']]},
  steps:{rek:['1 · Ads','Instagram and Facebook ads bring investors and tenants to our form in 11 languages; the Budget Guard checks spend every hour.'],
-  tal:['2 · Request','Your form reaches us within 5 minutes: every request is validated and the team is notified instantly.'],
-  ver:['3 · Data','The NEXA database is updated every morning: 1,004,929 rental records and 192,768 sales records in the last 12 months.'],
-  ana:['4 · Analysis','Comparable sales, real rental yield and the best-matching apartments are calculated for your budget, area and size.'],
-  rap:['5 · Report','Your personal PDF report is prepared in your language; the Pre-check reviews every report before it is sent.'],
-  mus:['6 · You','The report arrives by e-mail; the next day you are invited to view the apartments with us.'],
-  eml:['7 · Brokers','Brokers are recognised from the NEXA broker records and offered the NEXA partner programme.'],
-  yon:['8 · Management','NEXA AI ASSISTANT oversees the whole flow; final decisions and your advisor call are with Ismail Ozer.']},
- flows:['Form request','Validated request','NEXA data','Comparables + yield','PDF report ✅','⚠️ Quality alert','Broker application','Client reply','Partner request','Budget decision']}},
-de:{web:{t:'NEXA – Unser Website-Studio',s:'Von der Recherche bis zur fertigen Website: so arbeiten unsere KI-Mitarbeiter',
+  onk:['2 · Pre-registration','Every new form is pre-registered at once: duplicates are checked, language and country are detected and a client number is assigned.'],
+  tal:['3 · Request','Your request is processed within 5 minutes: every request is validated and the team is notified instantly.'],
+  ver:['4 · Data','The NEXA database is updated every morning: 1,004,929 rental records and 192,768 sales records in the last 12 months.'],
+  ana:['5 · Analysis','Comparable sales, real rental yield and the best-matching apartments are calculated for your budget, area and size.'],
+  rap:['6 · Report','Your personal PDF report is prepared in your language; the Pre-check reviews every report before it is sent.'],
+  mus:['7 · You','The report arrives by e-mail; the next day you are invited to view the apartments with us.'],
+  eml:['8 · Brokers','Licensed partner agencies receive the client with the form details and the NEXA report; every introduction gets a NEXA reference number.'],
+  huk:['9 · Legal advisory','The partner agreement, data-protection consents and RERA rules are checked at every step.'],
+  tah:['10 · Collections','Stripe card payments and bank transfers are matched automatically; partner fees (one third of the commission) and plans are tracked.'],
+  muh:['11 · Accounting','Invoices are issued, ad and server costs are tracked and a profit report is prepared every month.'],
+  yon:['12 · Management','NEXA AI ASSISTANT oversees the whole flow; final decisions and your advisor call are with Ismail Ozer.']},
+ flows:['Form request','Pre-registered','Validated request','NEXA data','Comparables + yield','PDF report ✅','⚠️ Quality alert','Broker application','Client → partner','Contract check','Closing fee','Invoice','Monthly profit report','Budget decision']}},de:{web:{t:'NEXA – Unser Website-Studio',s:'Von der Recherche bis zur fertigen Website: so arbeiten unsere KI-Mitarbeiter',
  stats:[['24.865','Betriebe in DE & CH analysiert'],['6.091','Betriebe in Deutschland'],['18.774','Betriebe in der Schweiz'],['48','Premium-Websites'],['144','Designs (3 pro Betrieb)'],['30','Sprachen pro Website'],['106','KI-Telefonassistent-Demos'],['104','KI-Mitarbeiter']],
  rooms:{yon:['LEITUNG',['Ismail Ozer · Geschäftsführer','NEXA KI-ASSISTENT','Tageskontrolle']],tar:['RECHERCHE',['Google-Maps-Recherche','Website-Prüfung','Kontaktdaten']],ice:['INHALTE',['Speisekarte & Preise','Bewertungen']],med:['MEDIENSTUDIO',['Studiofotograf','Videoproduktion']],tas:['DESIGNSTUDIO',['Premium-Designer','Zweites Design','Drittes Design','30-Sprachen-Übersetzer']],kal:['QUALITÄT',['Inhaber-Check (9 Punkte)','Sichtbarkeitsprüfung']],gon:['VERSAND',['Persönliche E-Mail','Offizielles WhatsApp','Nachfassen','KI-Telefonassistent']],sat:['BESTELLUNG & LIVEGANG',['Sichere Kartenzahlung','Domain & Livegang']]},
  steps:{tar:['1 · Recherche','Wir finden lokale Betriebe Stadt für Stadt und Branche für Branche – besonders jene ohne oder mit veralteter Website.'],
@@ -109,7 +121,7 @@ const XF=(XL[LNG]||{})[new URLSearchParams(location.search).get('f')||'emlak'];
 if(XF){F.t=XF.t;F.s=XF.s;F.stats=XF.stats;F.rooms.forEach(r=>{const x=XF.rooms[r.id];if(x){r.ad=x[0];r.a=x[1];}});F.steps.forEach(st=>{const x=XF.steps[st[0]];if(x){st[1]=x[0];st[2]=x[1];}});}
 document.getElementById('tt').textContent=F.t;document.getElementById('st').textContent=F.s;
 document.getElementById('stats').innerHTML='<div class="t">'+DBL+'</div>'+F.stats.map(([v,l])=>`<div class="s"><b>${v}</b><span>${l}</span></div>`).join('');
-const GW=43,GH=22,CY=10.5;
+const GW=F.gw||43,GH=22,CY=10.5,SW=GW/43;
 const ren=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});
 if(K4)ren.setPixelRatio(2);ren.setSize(1920,1080,false);ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.05;ren.outputColorSpace=THREE.SRGBColorSpace;
 const sc=new THREE.Scene();sc.background=new THREE.Color('#E9EDF2');
@@ -117,7 +129,7 @@ const cam=new THREE.PerspectiveCamera(28,1920/1080,1,500);
 let comp=null,bokeh=null;if(K4){comp=new EffectComposer(ren);comp.setPixelRatio(2);comp.setSize(1920,1080);comp.addPass(new RenderPass(sc,cam));const ao=new GTAOPass(sc,cam,1920,1080);ao.blendIntensity=.85;comp.addPass(ao);bokeh=new BokehPass(sc,cam,{focus:40,aperture:.0016,maxblur:.0045});comp.addPass(bokeh);comp.addPass(new OutputPass());}
 sc.add(new THREE.HemisphereLight('#ffffff','#C9B08A',1.6));
 const sun=new THREE.DirectionalLight('#FFF4E2',2.6);sun.position.set(-18,40,-14);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
-Object.assign(sun.shadow.camera,{left:-35,right:35,top:30,bottom:-30,near:1,far:120});sun.shadow.bias=-0.0006;sun.shadow.radius=4;sc.add(sun);sun.target.position.set(GW/2,0,GH/2);sc.add(sun.target);
+Object.assign(sun.shadow.camera,{left:-35*SW,right:35*SW,top:30,bottom:-30,near:1,far:120});sun.shadow.bias=-0.0006;sun.shadow.radius=4;sc.add(sun);sun.target.position.set(GW/2,0,GH/2);sc.add(sun.target);
 const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:o.r??.7,metalness:o.m??0,transparent:!!o.o,opacity:o.o??1,emissive:o.e??0x000000,emissiveIntensity:o.ei??1});
 function bx(w,h,d,mat,x,y,z,cast=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;sc.add(m);return m;}
 // floor texture
@@ -169,7 +181,7 @@ F.rooms.forEach((o,ri)=>{const[x,z,w,d]=o.r;const cx=x+w/2,cz=z+d/2;
 // lounge decor
 const sofa=bx(3,.5,1,M('#3A4555'),GW-4,.25,CY);
 // walkers along corridor + into rooms
-const FLOWS={emlak:[['rek','tal','Form başvurusu'],['tal','ana','Onaylı talep'],['ver','ana','NEXA verisi'],['ana','rap','Emsal + getiri'],['rap','mus','PDF rapor ✅'],['rap','yon','⚠️ Kontrol uyarısı'],['tal','eml','Emlakçı başvurusu'],['mus','yon','Müşteri cevabı'],['eml','yon','Ortaklık talebi'],['yon','rek','Bütçe kararı']],
+const FLOWS={emlak:[['rek','onk','Form başvurusu'],['onk','tal','Ön kayıt'],['tal','ana','Onaylı talep'],['ver','ana','NEXA verisi'],['ana','rap','Emsal + getiri'],['rap','mus','PDF rapor ✅'],['rap','yon','⚠️ Kontrol uyarısı'],['tal','eml','Emlakçı başvurusu'],['mus','eml','Müşteri → ortak'],['eml','huk','Sözleşme kontrolü'],['eml','tah','Kapanış ücreti'],['tah','muh','Fatura'],['muh','yon','Aylık kâr raporu'],['yon','rek','Bütçe kararı']],
  web:[['tar','ice','Aday işletme'],['ice','med','Gerçek fotoğraflar'],['ice','tas','Menü · yorum · saat'],['med','tas','Stüdyo foto/video'],['tas','kal','3 tasarım'],['kal','tas','Düzeltme'],['kal','gon','"Alırdım" onayı'],['gon','sat','Müşteri ilgisi'],['sat','yon','Ödeme bildirimi'],['yon','tar','Günlük görev']]};
 const FL=FLOWS[new URLSearchParams(location.search).get('f')||'emlak'];
 if(XF&&XF.flows)FL.forEach((f,i)=>f[2]=XF.flows[i]);
@@ -179,12 +191,12 @@ const rc=id=>{const o=F.rooms.find(r=>r.id===id);return new THREE.Vector3(o.r[0]
 function walkPath(a,b){const A=rc(a),B=rc(b);const az=A.z<CY?A.z+F.rooms.find(r=>r.id===a).r[3]/2:A.z-F.rooms.find(r=>r.id===a).r[3]/2;const bz=B.z<CY?B.z+F.rooms.find(r=>r.id===b).r[3]/2:B.z-F.rooms.find(r=>r.id===b).r[3]/2;
  return[new THREE.Vector3(A.x,0,(A.z+az)/2),new THREE.Vector3(A.x,0,CY+(A.z<CY?-.5:.5)),new THREE.Vector3(B.x,0,CY+(B.z<CY?-.5:.5)),new THREE.Vector3(B.x,0,(B.z+bz)/2)];}
 function at(P,u){let L=0,d=[];for(let i=1;i<P.length;i++){d.push(P[i].distanceTo(P[i-1]));L+=d[i-1]}let s=u*L;for(let i=1;i<P.length;i++){if(s<=d[i-1]||i===P.length-1){const f=d[i-1]?Math.min(1,s/d[i-1]):0;const p=P[i-1].clone().lerp(P[i],f);return{p,dir:P[i].clone().sub(P[i-1])}}s-=d[i-1]}}
-const routes=FL.map(([a,b],lane)=>{const A=rc(a),B=rc(b),V=(x,z)=>new THREE.Vector3(x,0,z);const zl=CY-1.65+lane*.37,ox=(lane%5-2)*.28;return[V(A.x+ox,A.z+(A.z<CY?1.4:-1.4)),V(A.x+ox,zl),V(B.x+ox,zl),V(B.x+ox,B.z+(B.z<CY?1.4:-1.4))];});
+const routes=FL.map(([a,b],lane)=>{const A=rc(a),B=rc(b),V=(x,z)=>new THREE.Vector3(x,0,z);const zl=CY-1.65+lane*Math.min(.37,3.3/FL.length),ox=(lane%5-2)*.28;return[V(A.x+ox,A.z+(A.z<CY?1.4:-1.4)),V(A.x+ox,zl),V(B.x+ox,zl),V(B.x+ox,B.z+(B.z<CY?1.4:-1.4))];});
 routes.forEach((P,i)=>{const col=walkers[i].col;for(let k=1;k<P.length;k++){const A=P[k-1],B=P[k],L=A.distanceTo(B);if(L<.01)continue;const rb=new THREE.Mesh(new THREE.BoxGeometry(.11,.02,L),new THREE.MeshStandardMaterial({color:col,transparent:true,opacity:.75,emissive:new THREE.Color(col),emissiveIntensity:.35}));rb.position.set((A.x+B.x)/2,.045,(A.z+B.z)/2);rb.rotation.y=Math.atan2(B.x-A.x,B.z-A.z);rb.userData.f=i;sc.add(rb);ribs.push(rb);}
  const E=P[P.length-1],Q=P[P.length-2];const g=new THREE.Group();const ar=new THREE.Mesh(new THREE.ConeGeometry(.22,.45,12),new THREE.MeshStandardMaterial({color:col,emissive:new THREE.Color(col),emissiveIntensity:.4}));ar.rotation.x=Math.PI/2;ar.position.y=.12;g.add(ar);g.position.set(E.x,0,E.z);g.rotation.y=Math.atan2(E.x-Q.x,E.z-Q.z);sc.add(g);});
 // camera rig
 const steps=F.steps,T0=5,SD=6.2,DUR=T0+steps.length*SD+6;window.DUR=DUR;
-const wide={p:new THREE.Vector3(GW/2-21,40,GH/2+38),t:new THREE.Vector3(GW/2+3.2,0,GH/2+2.5)};
+const WK=SW>1?SW*1.18:1;const wide={p:new THREE.Vector3(GW/2-21*WK+(SW>1?3.5:0),40*WK,GH/2+38*WK),t:new THREE.Vector3(GW/2+3.2+(SW>1?4.5:0),0,GH/2+2.5)};
 function camFor(id){const c=rc(id);return{p:new THREE.Vector3(c.x-13,23,c.z+22),t:new THREE.Vector3(c.x+3.5,0,c.z+1.5)}}
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const v=new THREE.Vector3();
