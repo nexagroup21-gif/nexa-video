@@ -240,7 +240,7 @@ routes.forEach((P,i)=>{const col=walkers[i].col;for(let k=1;k<P.length;k++){cons
 // camera rig
 const steps=F.steps,T0=11,SD=6.2,TE=10,DUR=T0+steps.length*SD+TE;/* NEXA_RAKAM_SURE_V1: açılış 11 sn + kapanış 10 sn, rakamlar sayarak gelir */window.DUR=DUR;
 const WK=SW>1?SW*1.18:1;const wide={p:new THREE.Vector3(GW/2-21*WK+(SW>1?3.5:0),40*WK,GH/2+38*WK),t:new THREE.Vector3(GW/2+3.2+(SW>1?4.5:0),0,GH/2+2.5)};
-function camFor(id){const c=rc(id);return{p:new THREE.Vector3(c.x-13,23,c.z+22),t:new THREE.Vector3(c.x+3.5,0,c.z+1.5)}}
+function camFor(id){const c=rc(id);const tx=Math.min(c.x+3.5,GW-11);/* NEXA_KAMERA_KENAR_V1: sağ kenardaki odalarda boş zemin görünmesin */return{p:new THREE.Vector3(tx-16.5,23,c.z+22),t:new THREE.Vector3(tx,0,c.z+1.5)}}
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const v=new THREE.Vector3();
 window.render=t=>{
