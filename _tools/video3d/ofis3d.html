@@ -28,8 +28,8 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#E9EDF2
 #cap .h{font:600 42px "Crimson Text",Georgia,serif;margin-top:2px}
 #cap .d{font:500 25px/1.4 "DM Sans";color:#E3EAF2;margin-top:4px}
 #fade{position:absolute;inset:0;background:#0B1625;opacity:0}
-#lab.genel .dep .h{font-size:17px;padding:7px 14px;letter-spacing:1px}
-#lab.genel .dep .a{font-size:13.5px;padding:4px 10px 4px 9px;margin-left:8px}
+#lab.genel .dep .h{font-size:15.5px;padding:6px 13px;letter-spacing:.8px}
+#lab.genel .dep .a{font-size:12.5px;padding:3px 9px 3px 8px;margin-left:8px}
 #lab.genel .dep .a::before{width:9px;height:9px;margin-right:6px}
 #lab.genel .dep{gap:3px}
 #stats.bar{left:40px;right:40px;top:auto;bottom:30px;width:auto;display:flex;align-items:center;gap:0;padding:14px 22px}
@@ -272,9 +272,11 @@ window.render=t=>{
  if(genel){walkers.forEach(w=>w.ch.style.display='none');
   const L=deps.map(d=>d.el).filter(e=>e.style.display!=='none').sort((a,b)=>parseFloat(a.style.top)-parseFloat(b.style.top));
   L.forEach(e=>{e.style.display='flex';const r=e.getBoundingClientRect(),w=r.width,h=r.height;const x0=r.left,y0=r.top;
-   const D=[[0,0]];for(let k=1;k<=14;k++){D.push([0,-k*18],[0,k*18],[-k*22,0],[k*22,0],[-k*18,-k*14],[k*18,-k*14],[-k*18,k*14],[k*18,k*14]);}
-   let best=null;for(const[dx,dy]of D){let l=x0+dx,t2=y0+dy;l=Math.max(10,Math.min(1910-w,l));t2=Math.max(10,Math.min(1070-h,t2));if(!cak(l-6,t2-6,l+w+6,t2+h+6)){best=[l,t2];break;}}
-   if(!best)best=[Math.max(10,Math.min(1910-w,x0)),Math.max(10,Math.min(1070-h,y0))];
+   /* NEXA_GENEL_ETIKET_V3 (08.12): daha geniş arama (16 yön, 34 adım); boş yer yoksa en az çakışan yer */
+   const D=[[0,0]];for(let k=1;k<=34;k++){for(let a=0;a<16;a++){const q=a*Math.PI/8;D.push([Math.round(Math.cos(q)*k*16),Math.round(Math.sin(q)*k*12)]);}}
+   const ort=(l,t2)=>bloks.reduce((s,k)=>s+Math.max(0,Math.min(l+w+6,k[2])-Math.max(l-6,k[0]))*Math.max(0,Math.min(t2+h+6,k[3])-Math.max(t2-6,k[1])),0);
+   let best=null,enIyi=null,enAz=1e12;for(const[dx,dy]of D){let l=x0+dx,t2=y0+dy;l=Math.max(10,Math.min(1910-w,l));t2=Math.max(10,Math.min(1070-h,t2));if(!cak(l-6,t2-6,l+w+6,t2+h+6)){best=[l,t2];break;}const o=ort(l,t2);if(o<enAz){enAz=o;enIyi=[l,t2];}}
+   if(!best)best=enIyi||[Math.max(10,Math.min(1910-w,x0)),Math.max(10,Math.min(1070-h,y0))];
    e.style.left=(parseFloat(e.style.left)+best[0]-x0)+'px';e.style.top=(parseFloat(e.style.top)+best[1]-y0)+'px';bloks.push([best[0]-6,best[1]-6,best[0]+w+6,best[1]+h+6]);});
  } else {
   const sira=[...deps.filter(d=>d.o.id===act),...deps.filter(d=>d.o.id!==act)].map(d=>d.el).concat(walkers.map(w=>w.ch));
